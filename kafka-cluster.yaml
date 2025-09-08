@@ -5,18 +5,15 @@ metadata:
   namespace: kafka
 spec:
   kafka:
-    replicas: 3
+    version: 4.0.0
+    kraft:
+      enabled: true
     listeners:
       - name: plain
         port: 9092
         type: internal
         tls: false
-    storage:
-      type: ephemeral
-  zookeeper:
-    replicas: 3
-    storage:
-      type: ephemeral
-  entityOperator:
-    topicOperator: {}
-    userOperator: {}
+    config:
+      inter.broker.protocol.version: "4.0"
+      log.message.format.version: "4.0"
+
